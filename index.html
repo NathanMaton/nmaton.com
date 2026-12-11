@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nathan Maton - Founder, Executive &amp; Fundraising Coaching</title>
+  <meta name="description" content="1:1 coaching for founders, executives, and fundraising CEOs. Exited founder, Managing Director at Basal Capital, Pepperdine MSOD.">
+  <meta property="og:title" content="Nathan Maton - Coaching">
+  <meta property="og:description" content="1:1 coaching for founders, executives, and fundraising CEOs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nmaton.com">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 40em) {
+      html {
+        font-size: 18px;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: #515151;
+      background-color: #ffffff;
+    }
+
+    a {
+      color: #268bd2;
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    /* Masthead (Poole style) */
+    .masthead {
+      padding-bottom: 1.25rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .masthead-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #313131;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead-title a {
+      color: inherit;
+    }
+
+    .masthead-title a:hover {
+      text-decoration: none;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .masthead-nav a {
+      color: #767676;
+    }
+
+    .masthead-nav a:hover {
+      color: #313131;
+      text-decoration: none;
+    }
+
+    .masthead-nav .sep {
+      color: #d4d4d4;
+      user-select: none;
+    }
+
+    /* Intro */
+    .intro {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 36em) {
+      .intro {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1.75rem;
+      }
+    }
+
+    .headshot {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #eeeeee;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @media (min-width: 36em) {
+      .headshot {
+        width: 136px;
+        height: 136px;
+        margin-top: 0.2rem;
+      }
+    }
+
+    .intro-body h1 {
+      margin: 0 0 0.75rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #313131;
+    }
+
+    .intro-body p {
+      margin: 0 0 0.9rem;
+    }
+
+    .intro-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .credentials-line {
+      font-size: 0.92rem;
+      color: #666666;
+    }
+
+    /* Typography & sections */
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #313131;
+    }
+
+    h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #313131;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    strong {
+      color: #313131;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #eeeeee;
+      margin: 2.5rem 0;
+    }
+
+    /* Coaching tracks */
+    .track {
+      padding: 1.5rem 0;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .track:first-of-type {
+      margin-top: 1.25rem;
+    }
+
+    .track:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .track-sub {
+      margin: 0 0 0.85rem;
+      font-size: 0.94rem;
+      font-style: italic;
+      color: #767676;
+    }
+
+    .best-fit {
+      margin: 0.9rem 0 0;
+      font-size: 0.93rem;
+      color: #515151;
+    }
+
+    .boundary-note {
+      margin: 0.85rem 0 0;
+      padding: 0.45rem 0.9rem;
+      border-left: 3px solid #e5e5e5;
+      font-size: 0.88rem;
+      color: #6b6b6b;
+    }
+
+    /* Contact box */
+    .contact-section {
+      padding-top: 0.25rem;
+    }
+
+    .email-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .email-link {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: #666666;
+      background: #f9f9f9;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f0f0f0;
+      color: #313131;
+      border-color: #cccccc;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: #767676;
+    }
+
+    .footer a {
+      color: #767676;
+    }
+
+    .footer a:hover {
+      color: #313131;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-row">
+        <h3 class="masthead-title"><a href="#">Nathan Maton</a></h3>
+        <nav class="masthead-nav" aria-label="Primary">
+          <a href="#coaching">Coaching</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/nathanmaton/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/nathanmaton" target="_blank" rel="noopener">X</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-label="Introduction">
+        <img src="headshot.jpeg" alt="Nathan Maton" class="headshot">
+        <div class="intro-body">
+          <h1>Coaching for leaders doing hard things.</h1>
+          <p>I work 1:1 with founders, executives, and fundraising CEOs to remove the internal and strategic blockers standing between where you are and what you're capable of.</p>
+          <p class="credentials-line">Exited founder. Managing Director at <a href="https://basalcapital.xyz" target="_blank" rel="noopener">Basal Capital</a>. 15 years across Google, Khan Academy, IDEO, and Omada Health. Master's in Organization Development from Pepperdine.</p>
+        </div>
+      </section>
+
+      <section id="coaching">
+        <h2>Coaching</h2>
+        <p>Most coaching splits in half. One camp handles inner work and emotions, but doesn't understand cap tables, board dynamics, or shipping under pressure. The other camp gives tactical business advice, but misses the personal patterns causing you to stall or burn out.</p>
+        <p>My practice sits at the intersection of both.</p>
+
+        <div class="track">
+          <h3>Founder Coaching</h3>
+          <p class="track-sub">For early and growth-stage founders building under high uncertainty.</p>
+          <p>Being a founder exposes every gap in your leadership fast. The habits that got you to your first product or first million often become the exact things slowing you down next.</p>
+          <ul>
+            <li>Navigating high-stakes decisions without letting fear or avoidance run the show</li>
+            <li>Co-founder alignment, tough personnel calls, and scaling yourself as CEO</li>
+            <li>Figuring out what comes next after a pivot, plateau, or exit</li>
+            <li>Building a pace that lets you do ambitious work without burning out</li>
+          </ul>
+          <p class="best-fit"><strong>Best fit:</strong> Pre-seed through Series B founders, repeat founders, and post-exit founders deciding what to build next.</p>
+        </div>
+
+        <div class="track">
+          <h3>Executive Coaching</h3>
+          <p class="track-sub">For senior leaders stepping into bigger scope or navigating complex organizations.</p>
+          <p>At senior levels, technical skill stops being the bottleneck. Effectiveness comes down to how clearly you see the system around you, how you show up under pressure, and whether people actually want to follow your lead.</p>
+          <ul>
+            <li>Seeing your blind spots and understanding your real impact on your team</li>
+            <li>Working through tough leadership feedback and organizational politics</li>
+            <li>Leading from your strengths instead of over-correcting or playing small</li>
+            <li>Debugging team dynamics and aligning strategy, execution, and culture</li>
+          </ul>
+          <p class="best-fit"><strong>Best fit:</strong> VPs, C-suite leaders, and general managers inside scaling tech companies or mission-driven organizations.</p>
+        </div>
+
+        <div class="track">
+          <h3>Fundraising Coaching</h3>
+          <p class="track-sub">For founders preparing to raise, from an investor actively writing checks.</p>
+          <p>As Managing Director of Basal Capital, a pre-seed and seed fund backing repeat founders, I review hundreds of deals and sit across the table from founders every week. This isn't generic pitch advice. It's what investors are actually looking for right now.</p>
+          <ul>
+            <li>Sharpening your narrative, deck, and data room so investors get the point fast</li>
+            <li>Stress-testing your market, traction, and objection handling before live pitches</li>
+            <li>Designing a tight process: target list, sequencing, warm intros, and momentum</li>
+            <li>Managing the emotional rollercoaster of a raise so you stay sharp in the room</li>
+          </ul>
+          <p class="best-fit"><strong>Best fit:</strong> Pre-seed and seed founders (first-time or repeat) within 1 to 4 months of raising.</p>
+          <p class="boundary-note">Coaching is separate from Basal Capital investment decisions.</p>
+        </div>
+      </section>
+
+      <hr>
+
+      <section id="approach">
+        <h2>How I Work</h2>
+        <p>Every engagement is customized, direct, and built around real movement, not endless introspection.</p>
+        <ul>
+          <li><strong>Direct and grounded:</strong> I'll ask the questions people around you are avoiding.</li>
+          <li><strong>Inner and outer:</strong> We look at both the strategic problem in front of you and the internal patterns enabling or sabotaging your execution.</li>
+          <li><strong>Action-oriented:</strong> Insight only matters if it changes what you do on Monday morning. I work best with leaders who are ready to act, not just talk through the same loop.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="about">
+        <h2>About</h2>
+        <p>After leaving several jobs at strong companies, I realized the jobs weren't the issue. Something inside me was. I would do almost anything to avoid uncomfortable emotions like anger or fear, silencing myself and looking for greener pastures instead of dealing with what was right in front of me.</p>
+        <p>That realization pulled me deep into meditation, emotional awareness, and eventually studying emotion regulation firsthand while volunteering at the research labs of Dr. Dacher Keltner (UC Berkeley) and Dr. James Gross (Stanford).</p>
+        <p>Since then, I've combined that inner-work foundation with operator and investor experience:</p>
+        <ul>
+          <li><strong>Founder and investor:</strong> Exited founder, Managing Director at <a href="https://basalcapital.xyz" target="_blank" rel="noopener">Basal Capital</a> (pre-seed and seed VC), and angel investor in 30+ companies since 2016, including Calm, Gumroad, Berachain, ATAI Life, and Hyperspell.</li>
+          <li><strong>Operator and OD:</strong> 15 years across Google, Khan Academy, IDEO, and Omada Health. Master's in Organization Development from Pepperdine University (2024).</li>
+          <li><strong>Coaching and facilitation:</strong> Paid founder coach, Stanford entrepreneurship mentor, former health and wellness coach and meditation workshop leader at Google, and leadership offsite facilitator.</li>
+        </ul>
+        <p>I believe organizations can do hard, meaningful work without running people into the ground. The foundation of my practice is the connection between personal clarity and real-world execution.</p>
+      </section>
+
+      <hr>
+
+      <section id="contact" class="contact-section">
+        <h2>Get in Touch</h2>
+        <p>If you're interested in working together, send me a short note about what you're navigating and what you're hoping to shift. We'll find a time for a quick intro conversation.</p>
+        <div class="email-row">
+          <a href="mailto:nathan@basalcapital.xyz" class="email-link">nathan@basalcapital.xyz</a>
+          <button type="button" class="copy-btn" id="copy-email">Copy email</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Nathan Maton</span>
+      <div class="footer-links">
+        <a href="mailto:nathan@basalcapital.xyz">Email</a>
+        <a href="https://www.linkedin.com/in/nathanmaton/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/nathanmaton" target="_blank" rel="noopener">X</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-email');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText('nathan@basalcapital.xyz').then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = 'Copy email';
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
