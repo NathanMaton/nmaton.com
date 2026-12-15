@@ -4,12 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nathan Maton - Founder, Executive &amp; Fundraising Coaching</title>
-  <meta name="description" content="1:1 coaching for founders, executives, and fundraising CEOs. Exited founder, Managing Director at Basal Capital, Pepperdine MSOD.">
+  <meta name="description" content="1:1 coaching with Nathan Maton for founders and senior leaders. Work through hard decisions, lead with clarity, and prepare for your next fundraise.">
   <meta property="og:title" content="Nathan Maton - Coaching">
   <meta property="og:description" content="1:1 coaching for founders, executives, and fundraising CEOs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nmaton.com">
   <style>
+    :root {
+      --blue: #014aad;
+      --light-blue: #e7eef7;
+      --blue-line: #cad9ed;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -36,7 +42,7 @@
     }
 
     a {
-      color: #268bd2;
+      color: var(--blue);
       text-decoration: none;
     }
 
@@ -70,7 +76,7 @@
       margin: 0;
       font-size: 1.15rem;
       font-weight: 600;
-      color: #313131;
+      color: var(--blue);
       letter-spacing: -0.01em;
     }
 
@@ -90,7 +96,7 @@
     }
 
     .masthead-nav a {
-      color: #767676;
+      color: var(--blue);
     }
 
     .masthead-nav a:hover {
@@ -131,8 +137,8 @@
 
     @media (min-width: 36em) {
       .headshot {
-        width: 136px;
-        height: 136px;
+        width: 152px;
+        height: 152px;
         margin-top: 0.2rem;
       }
     }
@@ -140,10 +146,10 @@
     .intro-body h1 {
       margin: 0 0 0.75rem;
       font-size: 1.75rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.22;
       letter-spacing: -0.02em;
-      color: #313131;
+      color: var(--blue);
     }
 
     .intro-body p {
@@ -167,10 +173,10 @@
     h2 {
       margin: 0 0 0.9rem;
       font-size: 1.35rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.25;
-      letter-spacing: -0.015em;
-      color: #313131;
+      letter-spacing: 0.015em;
+      color: var(--blue);
     }
 
     h3 {
@@ -178,7 +184,7 @@
       font-size: 1.1rem;
       font-weight: 600;
       line-height: 1.3;
-      color: #313131;
+      color: var(--blue);
     }
 
     p {
@@ -330,13 +336,43 @@
       gap: 0.9rem;
       flex-wrap: wrap;
     }
+    .intro-link {
+      display: inline-block;
+      margin-top: 0.15rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 4px;
+      color: white;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+    .intro-link:hover, .intro-link:focus { background: #003b8b; color: white; text-decoration: none; }
+    .headshot { border-color: var(--blue-line); }
+    .boundary-note { border-left-color: var(--blue-line); }
+    #testimonials { background: var(--light-blue); padding: 1.4rem; }
+    .testimonial { border-left-color: #7fa4d5; }
+    .copy-btn { color: var(--blue); background: white; border-color: var(--blue-line); }
+    .copy-btn:hover { color: var(--blue); background: var(--light-blue); border-color: #7fa4d5; }
+    .about-photo { float: right; width: 180px; margin: 0.25rem 0 1rem 1.5rem; }
+    .about-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    #about::after { content: ""; display: block; clear: both; }
+    .copy-status { font-size: 0.85rem; margin-top: 0.65rem; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -100px; left: 1rem; background: white; padding: 0.5rem; }
+    .skip-link:focus { top: 0.5rem; }
+    @media (max-width: 35.99em) {
+      .about-photo { float: none; width: 180px; margin: 0 0 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <header class="masthead">
       <div class="masthead-row">
-        <h3 class="masthead-title"><a href="#">Nathan Maton</a></h3>
+        <p class="masthead-title"><a href="#">Nathan Maton</a></p>
         <nav class="masthead-nav" aria-label="Primary">
           <a href="#coaching">Coaching</a>
           <a href="#about">About</a>
@@ -348,24 +384,25 @@
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="intro" aria-label="Introduction">
-        <img src="headshot.jpeg" alt="Nathan Maton" class="headshot">
+        <img src="headshot.jpeg" alt="Nathan Maton" class="headshot" width="800" height="800" fetchpriority="high">
         <div class="intro-body">
           <h1>Coaching for leaders doing hard things.</h1>
-          <p>I work 1:1 with founders, executives, and fundraising CEOs to remove the internal and strategic blockers standing between where you are and your potential.</p>
+          <p>Hi, I'm Nathan. I work 1:1 with founders and senior leaders on the decisions, conversations, and patterns that are hard to work through alone.</p>
+          <p><a class="intro-link" href="#contact">Tell me what you're navigating &rarr;</a></p>
           <p class="credentials-line">Exited founder. Managing Director at <a href="https://basalcapital.xyz" target="_blank" rel="noopener">Basal Capital</a>. 15 years across Google, Khan Academy, IDEO, and Omada Health. Master's in Organization Development from Pepperdine.</p>
         </div>
       </section>
 
       <section id="coaching">
         <h2>Coaching</h2>
-        <p>Most coaching splits in half. One camp handles inner work and emotions, but doesn't understand cap tables, board dynamics, or shipping under pressure. The other camp gives tactical business advice, but misses the personal patterns causing you to stall or burn out. I help those seeking a holistic approach.</p>
+        <p>Sometimes the problem is strategic: a pitch that isn't landing, or a team pulling in different directions. Sometimes it's personal: avoiding a hard conversation, second-guessing yourself, or feeling stuck. Often, it's both. We work on the situation in front of you and the patterns underneath it.</p>
 
         <div class="track">
           <h3>Founder Coaching</h3>
           <p class="track-sub">For founders building under uncertainty.</p>
-          <p>The habits that got you here can hold you back at the next stage.</p>
+          <p>Bring the decision you keep circling, the co-founder conversation you're avoiding, or the question of what comes next.</p>
           <ul>
             <li>Make tough calls without letting fear take over</li>
             <li>Align with co-founders and grow into the CEO role</li>
@@ -377,7 +414,7 @@
         <div class="track">
           <h3>Executive Coaching</h3>
           <p class="track-sub">For senior leaders taking on bigger roles or navigating complex organizations.</p>
-          <p>Technical skill got you here. Now how you lead under pressure matters more.</p>
+          <p>Bring the feedback that's hard to hear, a team that isn't aligned, or a new role that asks you to lead differently.</p>
           <ul>
             <li>See your blind spots and their impact</li>
             <li>Handle tough feedback and office politics</li>
@@ -389,7 +426,7 @@
         <div class="track">
           <h3>Fundraising Coaching</h3>
           <p class="track-sub">For founders preparing to raise.</p>
-          <p>I review deals every week at Basal Capital. I'll tell you what investors are looking for right now.</p>
+          <p>Bring your deck, your story, and the questions you hope investors won't ask. We'll work through them before the meeting.</p>
           <ul>
             <li>Sharpen your story, deck, and data room</li>
             <li>Stress-test your pitch before investor meetings</li>
@@ -404,11 +441,11 @@
 
       <section id="approach">
         <h2>How I Work</h2>
-        <p>Every engagement is customized, direct, and built around real movement, not endless introspection.</p>
+        <p>We start with something real that you're navigating. I'll listen closely, ask questions, and help you see what you might be missing. Then we find a next step you can actually try.</p>
         <ul>
-          <li><strong>Direct and grounded:</strong> I'll ask the questions people around you are avoiding.</li>
-          <li><strong>Inner and outer:</strong> We look at both the strategic problem in front of you and the internal patterns enabling or sabotaging your execution.</li>
-          <li><strong>Action-oriented:</strong> Insight only matters if it changes what you do on Monday morning. I work best with leaders who are ready to act, not just talk through the same loop.</li>
+          <li><strong>Direct and grounded:</strong> There's room to say the thing you haven't said out loud. I'll be honest with you, too.</li>
+          <li><strong>Inner and outer:</strong> We look at the business problem alongside the fears, habits, and assumptions that shape how you respond.</li>
+          <li><strong>Practical:</strong> We might rehearse a difficult conversation, stress-test your pitch, or work out what to do differently with your team on Monday.</li>
         </ul>
       </section>
 
@@ -416,6 +453,7 @@
 
       <section id="about">
         <h2>About</h2>
+        <figure class="about-photo"><img src="nathan-outdoors.jpg" alt="Nathan outdoors with forested mountains behind him" width="300" height="300" loading="lazy"></figure>
         <p>After leaving several jobs at strong companies, I realized the jobs weren't the issue. Something inside me was. I would do almost anything to avoid uncomfortable emotions like anger or fear, silencing myself and looking for greener pastures instead of dealing with what was right in front of me.</p>
         <p>That realization pulled me deep into meditation, emotional awareness, and eventually studying emotion regulation firsthand while volunteering at the research labs of Dr. Dacher Keltner (UC Berkeley) and Dr. James Gross (Stanford).</p>
         <p>Since then, I've combined that inner-work foundation with operator and investor experience:</p>
@@ -449,11 +487,12 @@
 
       <section id="contact" class="contact-section">
         <h2>Get in Touch</h2>
-        <p>If you're interested in working together, send me a short note about what you're navigating and what you're hoping to shift. We'll find a time for a quick intro conversation.</p>
+        <p>You don't need to have it all figured out before reaching out. Send me a short note about what you're navigating and what you'd like to change. We'll find a time to talk and see if working together feels like a fit.</p>
         <div class="email-row">
           <a href="mailto:nathan@nmaton.com" class="email-link">nathan@nmaton.com</a>
           <button type="button" class="copy-btn" id="copy-email">Copy email</button>
         </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
       </section>
     </main>
 
@@ -470,13 +509,21 @@
   <script>
     (function () {
       var btn = document.getElementById('copy-email');
-      if (!btn || !navigator.clipboard) return;
+      var status = document.getElementById('copy-status');
+      if (!btn) return;
+      if (!navigator.clipboard) {
+        btn.hidden = true;
+        return;
+      }
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText('nathan@nmaton.com').then(function () {
           btn.textContent = 'Copied';
+          status.textContent = 'Email address copied.';
           setTimeout(function () {
             btn.textContent = 'Copy email';
           }, 1800);
+        }).catch(function () {
+          status.textContent = 'Could not copy. You can select the email address or click it to write to me.';
         });
       });
     })();
