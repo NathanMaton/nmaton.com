@@ -6,6 +6,7 @@ Static personal coaching website deployed at [https://nmaton.com](https://nmaton
 
 - `index.html` - Single-page coaching site (Founder, Executive, and Fundraising coaching)
 - `headshot.jpeg` - Profile photo
+- `nathan-outdoors.jpg` - Nathan's outdoor photo, reused from the About page of [his previous site](https://github.com/NathanMaton/nathanmaton.github.io/blob/master/about.md)
 
 ## Deployment
 
