@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nathan Maton's Product Map · Built with autonomous Devin Bots</title>
+<meta name="description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://productmap.nmaton.com/">
+<meta property="og:url" content="https://productmap.nmaton.com/">
+<meta property="og:title" content="Nathan Maton's Product Map · Built with autonomous Devin Bots">
+<meta property="og:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
+<meta property="og:image" content="https://productmap.nmaton.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nathan Maton's Product Map · Built with autonomous Devin Bots">
+<meta name="twitter:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
+<meta name="twitter:image" content="https://productmap.nmaton.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='10' cy='11' r='3.5' fill='white'/%3E%3Ccircle cx='22' cy='11' r='3.5' fill='white'/%3E%3Ccircle cx='16' cy='22' r='3.5' fill='white'/%3E%3Cpath d='M10 11L22 11L16 22Z' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--text:#0f172a;--muted:#475569;--faint:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent-soft:#eff6ff;
+--live:#15803d;--live-bg:#dcfce7;--prev:#1d4ed8;--prev-bg:#dbeafe;--act:#6d28d9;--act-bg:#ede9fe;--pause:#475569;--pause-bg:#f1f5f9;--need:#b45309;--need-bg:#fef3c7;--need-line:#f59e0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 24px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+h1{font-size:24px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat span{font-size:12px;color:var(--faint)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;cursor:pointer}
+.linkbtn:hover{text-decoration:underline}
+.filters{position:sticky;top:0;z-index:5;background:rgba(247,248,250,.94);backdrop-filter:blur(6px);padding:10px 0;margin-bottom:12px;display:grid;gap:8px;border-bottom:1px solid transparent}
+.filters.stuck{border-bottom-color:var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-size:12px;color:var(--faint);margin-right:4px;min-width:44px}
+.pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.pill:hover{border-color:#94a3b8}
+.pill[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.pill .n{font-size:11px;color:var(--faint)}
+.pill[aria-pressed="true"] .n{color:#cbd5e1}
+.search{flex:1;min-width:160px;max-width:280px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font:inherit;background:var(--surface)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+.tool:hover{border-color:#94a3b8}
+.mapcard{padding:14px 14px 10px;margin-bottom:12px}
+.maphead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.maphead h2{font-size:15px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.legend svg{vertical-align:middle;margin-right:4px}
+.hint{font-size:12px;color:var(--faint);margin:6px 2px 0}
+#map{width:100%;position:relative}
+#map svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.cl-title{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cl-count{font-size:11px;fill:#64748b}
+.node{cursor:pointer;transition:opacity .15s}
+.node:focus{outline:none}
+.nb{fill:#fff;stroke-width:1.3;transition:stroke .15s}
+.node:hover .nb,.node:focus-visible .nb{stroke:var(--accent);stroke-width:2}
+.node.sel .nb{stroke:var(--accent);stroke-width:2.6}
+.node.nbr .nb{stroke:var(--accent);stroke-width:1.8}
+.n-title{font-size:13px;font-weight:650;fill:#0f172a}
+.n-sub{font-size:11px;fill:#475569}
+.n-badge rect{fill:var(--need-line)}
+.n-badge text{font-size:10px;font-weight:700;fill:#fff}
+.node.dim,.node.faded{opacity:.22}
+.cluster.paused .cl-box{stroke-dasharray:5 4}
+.cluster.paused .node{opacity:.55}
+.cluster.paused .node.dim,.cluster.paused .node.faded{opacity:.18}
+.cluster.paused.on .node:not(.dim):not(.faded){opacity:1}
+.edge{fill:none;stroke:#94a3b8;stroke-width:1.7;transition:opacity .15s,stroke .15s}
+.edge.playbook{stroke-dasharray:6 4}
+.edge.hi{stroke:var(--accent);stroke-width:2.6}
+.edge.dim,.edge.faded{opacity:.12}
+.elabel{font-size:11px;fill:#334155;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none;transition:opacity .15s}
+.elabel.hi{fill:var(--accent);font-weight:600}
+.elabel.quiet{opacity:0}
+.elabel.quiet.hi{opacity:1}
+.elabel.dim,.elabel.faded{opacity:0}
+.flows{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.flows h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:0 0 6px}
+.flows ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:13px}
+.flows .why{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section.cluster-sec{margin-top:22px;scroll-margin-top:110px}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.sec-head h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px}
+.sec-head .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sec-head p{margin:0;color:var(--faint);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;scroll-margin-top:120px;transition:box-shadow .2s,border-color .2s}
+.card.flash{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.card.sel{border-color:var(--accent)}
+.chead{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 14px 10px;cursor:pointer;border-radius:12px}
+.chead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ctitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctitle h3{font-size:16px;margin:0;letter-spacing:-.005em}
+.chead{position:relative;padding-right:38px}
+.chead .chev{position:absolute;right:12px;top:16px}
+.chev{margin-left:auto;color:var(--faint);transition:transform .15s;flex:none}
+.card.open .chev{transform:rotate(180deg)}
+.what{color:var(--muted);margin:4px 0 8px;font-size:13px}
+.badge{display:inline-block;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.s-live{background:var(--live-bg);color:var(--live)}
+.s-preview,.s-built{background:var(--prev-bg);color:var(--prev)}
+.s-active{background:var(--act-bg);color:var(--act)}
+.s-paused{background:var(--pause-bg);color:var(--pause)}
+.b-need{background:var(--need-bg);color:var(--need);border:1px solid #fcd34d}
+.b-rev{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.owners{display:flex;flex-wrap:wrap;gap:4px}
+.owner{font-size:12px;background:#f1f5f9;color:#334155;border-radius:6px;padding:1px 7px}
+.metrics{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.metric{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:1px 7px;color:#334155}
+.cbody{padding:0 14px 14px;border-top:1px solid var(--border)}
+.cbody[hidden]{display:none}
+.cbody dl{margin:10px 0 0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.cbody dt{color:var(--faint);font-weight:600}
+.cbody dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.needbox{margin-top:10px;background:var(--need-bg);border:1px solid #fcd34d;color:#78350f;border-radius:8px;padding:8px 10px;font-size:13px}
+.conn{display:grid;gap:4px}
+.conn .linkbtn{font-weight:600}
+.conn .dir{color:var(--faint);font-size:12px}
+.cactions{margin-top:12px;display:flex;gap:8px}
+.paused-wrap{margin-top:28px}
+.paused-toggle{width:100%;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px dashed #cbd5e1;border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--muted);text-align:left}
+.paused-toggle:hover{border-color:#94a3b8}
+.paused-toggle .chev{margin-left:auto}
+.paused-wrap.open .paused-toggle .chev{transform:rotate(180deg)}
+.paused-wrap .grid{margin-top:12px}
+.paused-wrap .card{opacity:.72}
+.paused-wrap .card:hover,.paused-wrap .card.open{opacity:1}
+.empty{display:none;text-align:center;color:var(--faint);padding:28px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:16px}
+.backtop{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--text);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.25);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.backtop.show{opacity:1;pointer-events:auto;transform:none}
+footer{margin-top:32px;color:var(--faint);font-size:12px}
+@media (max-width:640px){.wrap{padding:16px 12px 56px}h1{font-size:21px}.grid{grid-template-columns:1fr}.stat{min-width:0;flex:1 1 30%}.row .lbl{min-width:100%;margin:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Nathan Maton's live product portfolio</h1>
+      <p class="sub">Everything my team of autonomous <a href="https://devin.ai" target="_blank" rel="noopener noreferrer">Devin</a> Bots is building, how it connects, and which Bot owns it · updated Dec 26, 2026</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+
+  <div class="filters" id="filters">
+    <div class="row" id="statusPills"><span class="lbl">Show</span></div>
+    <div class="row" id="ownerPills"><span class="lbl">Bot</span></div>
+    <div class="row">
+      <input class="search" id="search" type="search" placeholder="Search products, metrics, links" aria-label="Search products">
+      <button class="tool" id="expandAll" type="button">Expand all cards</button>
+      <button class="tool" id="reset" type="button">Reset</button>
+    </div>
+  </div>
+
+  <div class="panel mapcard" id="mapcard">
+    <div class="maphead">
+      <h2>Connection map</h2>
+      <div class="legend">
+        <span><i style="background:#16a34a"></i>Live</span>
+        <span><i style="background:#2563eb"></i>Preview / built</span>
+        <span><i style="background:#7c3aed"></i>Active outreach / testing</span>
+        <span><i style="background:#94a3b8"></i>Paused</span>
+        <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2"/><path d="M19 0.5 L26 4 L19 7.5 Z" fill="#94a3b8"/></svg>feeds</span>
+        <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><path d="M19 0.5 L26 4 L19 7.5 Z" fill="#94a3b8"/></svg>playbook reused</span>
+      </div>
+    </div>
+    <div id="map" role="group" aria-label="Product connection map"></div>
+    <p class="hint">Click a product to highlight what it feeds and what feeds it, then jump to its card. Press Esc to clear.</p>
+    <div class="flows"><h3>How things connect</h3><ol id="flows"></ol></div>
+  </div>
+
+  <div id="sections"></div>
+  <div class="empty" id="empty">No products match these filters. <button class="linkbtn" type="button" id="emptyReset">Clear filters</button></div>
+
+  <div class="paused-wrap" id="pausedWrap">
+    <button class="paused-toggle" id="pausedToggle" type="button" aria-expanded="false">
+      <b>Paused / deprioritized</b><span id="pausedCount"></span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="grid" id="pausedGrid" hidden></div>
+  </div>
+
+  <footer>Built and run by autonomous Devin Bots, one per area, coordinated by a chief-of-staff Bot. Statuses as of Dec 26, 2026. By <a href="https://nmaton.com" target="_blank" rel="noopener noreferrer">Nathan Maton</a>.</footer>
+</div>
+<button class="backtop" id="backtop" type="button">Back to map</button>
+
+<script>
+(function(){
+"use strict";
+
+var CLUSTERS = [
+  {id:"health", name:"Health & Personal OS", blurb:"Nathan's own health data, training, reading and art", color:"#0d9488", tint:"#f0fdfa"},
+  {id:"property", name:"Property & Real Estate", blurb:"Running the rentals, then selling the tool to other landlords", color:"#ea580c", tint:"#fff7ed"},
+  {id:"android", name:"Android Apps & Organic Growth", blurb:"Three Play apps, the SEO hub that feeds them, and the service that sells the playbook", color:"#16a34a", tint:"#f0fdf4"},
+  {id:"invest", name:"Investing, Attention & Coaching", mapName:"Investing & Coaching", blurb:"Deal flow, relationships and the coaching pipeline", color:"#4f46e5", tint:"#eef2ff"},
+  {id:"fastlaunch", name:"Fast Launch Revenue Experiments", blurb:"Small paid offers that cover the Bots' running costs", color:"#ca8a04", tint:"#fefce8"},
+  {id:"music", name:"Music", blurb:"Hot Creek gig booking", color:"#db2777", tint:"#fdf2f8"},
+  {id:"paused", name:"Paused / Deprioritized", blurb:"Kept, not worked on", color:"#64748b", tint:"#f8fafc"}
+];
+/* Map packing order and preferred columns; pos = [column, row] inside the cluster */
+var MAP_ORDER = [["health",2],["android",2],["invest",1],["property",2],["fastlaunch",3],["music",1],["paused",3]];
+
+var AE = "Android Engineer", AG = "Android Growth", FL = "Fast Launch Prod/GTM Engineer", DP = "Desubscribe Product Engineer", FT = "Fund tooling product engineer", CG = "Coaching Growth", BM = "Band Manager", CS = "Chief of Staff", DS = "Devin session";
+
+var PRODUCTS = [
+  {id:"healthlab", name:"Lab of One", cluster:"health", pos:[0,1], stage:"live", status:"Live", sub:"Live · Pro $9/mo",
+   what:"CPAP, wearable and N-of-1 experiment hub with an AI health coach (formerly Health Lab).",
+   note:"Live at labofone.app after the rebrand from Health Lab, with live Stripe checkout for Pro at $9/mo. ResMed CPAP, WHOOP or Oura, Health Tracker workouts, N-of-1 experiments, clinician reports and an AI coach. An unattended CPAP upload pickup is waiting on hardware.",
+   metrics:["Pro $9/mo","CPAP + wearables","AI Coach","Clinician reports","N-of-1 experiments"],
+   owners:[FL], links:[["labofone.app","https://labofone.app"]], tags:["personal","revenue"]},
+  {id:"healthtracker", name:"Health Tracker", cluster:"health", pos:[1,1], stage:"live", status:"Live v1.0.5", sub:"Live v1.0.5 on Play",
+   what:"Android training and health log on Google Play.",
+   note:"Live v1.0.5 on Google Play. Its workout and lift Supabase tables feed Lab of One directly.",
+   metrics:["v1.0.5 on Play","Feeds Lab of One"],
+   owners:[AE,AG], links:[["Google Play (listing)",null],["nathanmaton-apps.netlify.app","https://nathanmaton-apps.netlify.app"]], tags:["personal"]},
+  {id:"mediadiet", name:"Media Diet", cluster:"health", pos:[0,0], stage:"live", status:"Live", sub:"Live · daily briefing",
+   what:"Personalized morning briefing with custom topics and a paywall filter.",
+   note:"Live at mediadiet.nmaton.com with Google sign-in, custom topics and feed discovery, a daily email digest, AI agent (MCP) access and the automatic paywall filter.",
+   metrics:["Custom topics","Email digest","MCP access","Paywall filter"],
+   owners:[DP], links:[["mediadiet.nmaton.com","https://mediadiet.nmaton.com"]], tags:["personal"]},
+  {id:"dailyart", name:"Daily Art Practice", cluster:"health", pos:[1,0], stage:"live", status:"Live gallery", sub:"Live · new work daily",
+   what:"Public gallery of daily generative artwork, with the prompt and trace behind each piece.",
+   note:"Live. Since Dec 15 a new piece has been distilled each day from Devin Bot work, with feedback saved as style memory.",
+   metrics:["Daily artwork","Public prompts and traces"],
+   owners:[CS], links:[["daily-art-experimentation.vercel.app","https://daily-art-experimentation.vercel.app"]], tags:["personal"]},
+
+  {id:"valley", name:"Valley Repairs", cluster:"property", pos:[0,0], stage:"live", status:"Live on Stripe ACH", sub:"Live · Stripe ACH rent",
+   what:"Tenant repairs, leases and ACH rent for Nathan's rentals, replacing ZipRent.",
+   note:"Live on Stripe ACH, now in maintenance. Tenants can verify their sign-in by email. Scores 93.75/100 for ZipRent parity and replaces ZipRent at $450/mo.",
+   metrics:["ZipRent parity 93.75/100","Stripe ACH rent","Saves $450/mo"],
+   owners:[DP], links:[["valley-repairs.vercel.app","https://valley-repairs.vercel.app"]], tags:["personal"]},
+  {id:"valleyll", name:"Valley Repairs for Landlords", short:"VR for Landlords", cluster:"property", pos:[1,0], stage:"live", status:"Live B2B offer", sub:"Live · $75/unit/mo",
+   what:"Valley Repairs sold to other landlords as a B2B offer.",
+   note:"Live B2B offer at $75/unit/mo. 50 vetted western-metro landlords: 6 pitched, 44 queued. Built directly on Valley Repairs.",
+   metrics:["$75/unit/mo","50 landlords vetted","6 pitched","44 queued"],
+   owners:[FL], links:[["valley-repairs.vercel.app/landlords","https://valley-repairs.vercel.app/landlords"]], tags:["revenue"]},
+
+  {id:"broccoli", name:"Out of Broccoli", cluster:"android", pos:[0,1], stage:"live", status:"Live v1.3", sub:"Live v1.3 on Play",
+   what:"Shared grocery list app on Google Play.",
+   note:"Live v1.3 on Google Play.",
+   metrics:["v1.3 on Play"],
+   owners:[AE,AG], links:[["Google Play (listing)",null]], tags:[]},
+  {id:"justrecord", name:"JustRecord", cluster:"android", pos:[1,1], stage:"live", status:"Live", sub:"Live · web + Play",
+   what:"Simple voice recorder for Android and the browser.",
+   note:"Live as a browser voice recorder plus a Google Play listing. Release 0.1.3 (simpler share and save) was prepared Dec 26.",
+   metrics:["Web tool live","Play listing"],
+   owners:[AE,AG], links:[["Google Play (listing)",null]], tags:[]},
+  {id:"seohub", name:"Apps SEO Hub", cluster:"android", pos:[0.5,0], stage:"live", status:"Live", sub:"Live · 20 localized pages",
+   what:"SEO site that sends organic traffic to Nathan's Play apps.",
+   note:"Live with 20 localized pages and printable grocery templates. 8 Android press pitches sent; 6 Play Custom Store Listings underway. Drives organic traffic to Out of Broccoli, Health Tracker and JustRecord.",
+   metrics:["20 localized pages","Grocery templates","8 press pitches","6 custom store listings underway"],
+   owners:[AG], links:[["nathanmaton-apps.netlify.app","https://nathanmaton-apps.netlify.app"]], tags:[]},
+  {id:"playlaunch", name:"Google Play Launch Service", short:"Play Launch Service", cluster:"android", pos:[0.5,2], stage:"live", status:"Live on Contra", sub:"Live · $400 · 12 pitches",
+   what:"$400 Contra service: launch your web app on Google Play.",
+   note:"Live $400 Contra offer with 12 pitches sent. Monetizes the Android shipping playbook built across Nathan's 3 Play apps.",
+   metrics:["$400 offer","12 pitches sent"],
+   owners:[FL], links:[["contra.com offer","https://contra.com/s/EQOPbFsL-launch-your-web-app-on-google-play"],["launchworks-android-offer.vercel.app","https://launchworks-android-offer.vercel.app"]], tags:["revenue"]},
+
+  {id:"deals", name:"Deal Triage & Relationship Monitor", short:"Deal Triage", cluster:"invest", pos:[0,0], stage:"live", status:"Live · internal", sub:"Internal investing tool",
+   what:"Internal investing tool: scans deal flow, ranks deals, and cues relationship follow-ups.",
+   note:"Live as an internal tool. A 30-day scan ranked 200 deals and flagged the most promising for review; relationship follow-up cues sync daily.",
+   metrics:["Internal tool","200 deals ranked (30 days)","Daily follow-up cues"],
+   owners:[FT], links:[], tags:["personal"]},
+  {id:"sharethoughts", name:"ShareThoughts", cluster:"invest", pos:[0,1], stage:"live", status:"Live · invite-only", sub:"Live · X publishing",
+   what:"Personal Typeshare replacement for writing, scheduling and publishing social posts.",
+   note:"Live with X publishing, invite-only workspaces, Instagram photo support and MCP access for Bot drafts. It is the publishing and scheduling engine for Coaching Growth's X/LinkedIn pilot.",
+   metrics:["Live X publishing","Invite-only workspaces","Instagram","MCP for Bot drafts"],
+   owners:[DP], links:[["sharethoughts-eta.vercel.app","https://sharethoughts-eta.vercel.app"]], tags:["personal"]},
+  {id:"coaching", name:"Coaching Growth", cluster:"invest", pos:[0,2], stage:"active", status:"Active outreach", sub:"Outreach · X/LinkedIn",
+   what:"Client growth for Nathan's coaching practice through warm referrals and X/LinkedIn.",
+   note:"Active. Warm referral outreach plus an X/LinkedIn pilot; the first X-native drafts are ready to publish through ShareThoughts.",
+   metrics:["Warm referrals","X/LinkedIn pilot","First X drafts ready"],
+   owners:[CG], links:[["nmaton.com","https://nmaton.com"]], tags:["revenue"]},
+  {id:"spv", name:"Basal Capital SPV Interest Page", short:"Basal SPV Page", cluster:"invest", pos:[0,3], stage:"built", status:"Built · private", sub:"Private · by invitation",
+   what:"Non-binding indication-of-interest form for a Basal Capital SPV.",
+   note:"Built. The link is shared directly, not published here.",
+   metrics:["Indication of interest form"],
+   owners:[DS], links:[], tags:[]},
+
+  {id:"courtbid", name:"Court Bid Weekly", cluster:"fastlaunch", pos:[0,0], stage:"live", status:"Live signup page", sub:"Live · 8 pitches/day",
+   what:"Weekly bid digest for US court contractors.",
+   note:"Signup page is live. 155 verified US court contractors; 8 pitches/day.",
+   metrics:["155 verified contractors","8 pitches/day"],
+   owners:[FL], links:[], tags:["revenue"]},
+  {id:"facility", name:"Facility Founder Investor Previews", short:"Facility Founder Previews", cluster:"fastlaunch", pos:[1,0], stage:"active", status:"Active outreach", sub:"66 previews · 5/day",
+   what:"Custom 1-page investor previews for facility founders.",
+   note:"66 founders have custom 1-page previews; 5 pitches/day.",
+   metrics:["66 founders","Custom 1-page previews","5 pitches/day"],
+   owners:[FL], links:[], tags:["revenue"]},
+  {id:"storage", name:"Storage Rate Digest", cluster:"fastlaunch", pos:[2,0], stage:"live", status:"Live signup page", sub:"Live · 6 pitches sent",
+   what:"Storage rate digest sold by subscription.",
+   note:"Signup page is live; 6 pitches sent.",
+   metrics:["6 pitches sent"],
+   owners:[FL], links:[], tags:["revenue"]},
+  {id:"plumbing", name:"Plumbing AI Receptionist", short:"AI Receptionist", cluster:"fastlaunch", pos:[0,1], stage:"live", status:"Live pilot offer", sub:"Live · pilot offer",
+   what:"AI phone receptionist pilot offer for plumbing businesses.",
+   note:"Offer page is live with a pilot request form and a demo assistant.",
+   metrics:["Pilot offer page","Call demo"],
+   owners:[FL], links:[["weekly-trade-briefs.vercel.app/plumbing-receptionist","https://weekly-trade-briefs.vercel.app/plumbing-receptionist"]], tags:["revenue"]},
+  {id:"clearhearth", name:"ClearHearth Kitchen", cluster:"fastlaunch", pos:[1,1], stage:"live", status:"Live storefront", sub:"Live · pre-orders",
+   what:"Curated PFAS-free and plastic-free kitchenware pre-order storefront.",
+   note:"Storefront is live with cookware and food storage picks, materials and testing notes, and a catalog feed and MCP endpoint for AI shoppers.",
+   metrics:["PFAS-free cookware","Pre-order","Catalog + MCP"],
+   owners:[FL], links:[["clearhearth-kitchen.vercel.app","https://clearhearth-kitchen.vercel.app"]], tags:["revenue"]},
+  {id:"yardplan", name:"Yard Plan Lab", cluster:"fastlaunch", pos:[2,1], stage:"active", status:"Demand test", sub:"Testing demand",
+   what:"Concept test for a to-scale patio, garden and yard planner.",
+   note:"Testing demand with a sign-up form before building the app.",
+   metrics:["Sign-up form","Not built yet"],
+   owners:[FL], links:[["yardplanlab.vercel.app","https://yardplanlab.vercel.app"]], tags:["revenue"]},
+
+  {id:"hotcreek", name:"Hot Creek", cluster:"music", pos:[0,0], stage:"active", status:"Booking", sub:"9 pitches · Jan gig",
+   what:"Nathan's band: SF gig booking and promotion.",
+   note:"Active. 9 SF venue and agency booking pitches sent for a January gig, targeting $600-$2,000.",
+   metrics:["9 pitches sent","Jan gig","$600-$2,000 target"],
+   owners:[BM], links:[["hotcreekband.com","https://hotcreekband.com"]], tags:["revenue"]},
+
+  {id:"margin", name:"Margin", cluster:"paused", pos:[0,0], stage:"paused", status:"Paused", sub:"Paused · Granola copy",
+   what:"Meeting notes app, a copy of Granola.", note:"Deprioritized; not a current priority.",
+   metrics:["Granola copy"], owners:[DP], links:[], tags:[]},
+  {id:"studiocast", name:"StudioCast", cluster:"paused", pos:[1,0], stage:"paused", status:"Paused", sub:"Paused · Riverside copy",
+   what:"Podcast recorder, a copy of Riverside.", note:"Deprioritized; not a current priority.",
+   metrics:["Riverside copy"], owners:[DP], links:[], tags:[]},
+  {id:"chaselines", name:"Chase Lines", cluster:"paused", pos:[2,0], stage:"paused", status:"Parked", sub:"Parked · built Dec 26",
+   what:"Mobile tracker for restroom, food and exit lines at Chase Center.",
+   note:"Built and deployed Dec 26, then parked; not a current priority.",
+   metrics:["Fan-reported waits","Game-clock estimates"], owners:[DS], links:[["chase-lines.vercel.app","https://chase-lines.vercel.app"]], tags:[]}
+];
+
+var EDGES = [
+  {from:"healthtracker", to:"healthlab", label:"workouts & lifts", why:"feeds workout/lift Supabase tables directly into"},
+  {from:"valley", to:"valleyll", label:"productized", why:"is productized as a B2B revenue offer in"},
+  {from:"seohub", to:"broccoli", label:"organic traffic", why:"drives organic traffic to", quiet:true},
+  {from:"seohub", to:"justrecord", label:"organic traffic", why:"drives organic traffic to", quiet:true},
+  {from:"seohub", to:"healthtracker", label:"organic traffic", why:"drives organic traffic to"},
+  {from:"broccoli", to:"playlaunch", label:"playbook", why:"is part of the Android shipping playbook sold by", kind:"playbook"},
+  {from:"justrecord", to:"playlaunch", label:"playbook", why:"is part of the Android shipping playbook sold by", kind:"playbook", quiet:true},
+  {from:"healthtracker", to:"playlaunch", label:"playbook", why:"is part of the Android shipping playbook sold by", kind:"playbook", quiet:true},
+  {from:"sharethoughts", to:"coaching", label:"publishes posts", why:"is the publishing & scheduling engine for the X/LinkedIn pilot of"}
+];
+
+var FLOWS = [
+  {from:["healthtracker"], to:["healthlab"], why:"feeds its workout and lift Supabase tables directly."},
+  {from:["valley"], to:["valleyll"], why:"productized as a B2B revenue offer ($75/unit/mo)."},
+  {from:["seohub"], to:["broccoli","healthtracker","justrecord"], why:"drives organic traffic."},
+  {from:["broccoli","healthtracker","justrecord"], to:["playlaunch"], why:"the Android shipping playbook, sold as a $400 service."},
+  {from:["sharethoughts"], to:["coaching"], why:"publishing and scheduling engine for the X/LinkedIn pilot."}
+];
+
+var STAGE_DOT = {live:"#16a34a", preview:"#2563eb", built:"#2563eb", active:"#7c3aed", paused:"#94a3b8"};
+var FILTERS = [
+  {id:"all", label:"All", test:function(){return true;}},
+  {id:"active", label:"Active", test:function(p){return p.stage!=="paused";}},
+  {id:"revenue", label:"Revenue", test:function(p){return p.tags.indexOf("revenue")>-1;}},
+  {id:"personal", label:"Personal OS", test:function(p){return p.tags.indexOf("personal")>-1;}},
+  {id:"paused", label:"Paused", test:function(p){return p.stage==="paused";}}
+];
+
+var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id]=p; });
+var clById = {}; CLUSTERS.forEach(function(c){ clById[c.id]=c; });
+var OWNERS = [];
+PRODUCTS.forEach(function(p){ p.owners.forEach(function(o){ if(OWNERS.indexOf(o)<0) OWNERS.push(o); }); });
+
+var state = {filter:"all", owner:null, q:"", selected:null, hover:null, pausedOpen:false};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fid(id){ return FILTERS.filter(function(f){return f.id===id;})[0]; }
+function searchText(p){ return [p.name,p.what,p.note,p.status,p.owners.join(" "),p.metrics.join(" "),p.links.map(function(l){return l[0];}).join(" "),clById[p.cluster].name].join(" ").toLowerCase(); }
+function matches(p){
+  if(!fid(state.filter).test(p)) return false;
+  if(state.owner && p.owners.indexOf(state.owner)<0) return false;
+  if(state.q){ var t=searchText(p); var ws=state.q.toLowerCase().split(/\s+/).filter(Boolean); for(var i=0;i<ws.length;i++){ if(t.indexOf(ws[i])<0) return false; } }
+  return true;
+}
+function filtersActive(){ return state.filter!=="all" || !!state.owner || !!state.q; }
+function edgesOf(id){ return EDGES.filter(function(e){ return e.from===id||e.to===id; }); }
+
+/* ---------- header, filters ---------- */
+function renderStats(){
+  var active = PRODUCTS.filter(function(p){return p.stage!=="paused";});
+  var live = active.filter(function(p){return p.stage==="live";}).length;
+  var bots = []; active.forEach(function(p){ p.owners.forEach(function(o){ if(o!==DS && bots.indexOf(o)<0) bots.push(o); }); });
+  var items = [[active.length,"active products",""],[live,"live",""],[EDGES.length,"connections",""],[bots.length,"Bots on it",""]];
+  $("stats").innerHTML = items.map(function(s){ return '<div class="stat '+s[2]+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'; }).join("");
+}
+function renderFilters(){
+  var sp = $("statusPills");
+  FILTERS.forEach(function(f){
+    var n = PRODUCTS.filter(f.test).length;
+    var b = document.createElement("button");
+    b.type="button"; b.className="pill"; b.dataset.filter=f.id;
+    b.innerHTML = esc(f.label)+' <span class="n">'+n+'</span>';
+    sp.appendChild(b);
+  });
+  var op = $("ownerPills");
+  OWNERS.forEach(function(o){
+    var n = PRODUCTS.filter(function(p){return p.owners.indexOf(o)>-1;}).length;
+    var b = document.createElement("button");
+    b.type="button"; b.className="pill"; b.dataset.owner=o;
+    b.innerHTML = esc(o)+' <span class="n">'+n+'</span>';
+    op.appendChild(b);
+  });
+}
+
+/* ---------- cards ---------- */
+var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function linkHtml(l){ return l[1] ? '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>' : '<span>'+esc(l[0])+'</span>'; }
+function cardHtml(p){
+  var outs = EDGES.filter(function(e){return e.from===p.id;}), ins = EDGES.filter(function(e){return e.to===p.id;});
+  var conn = outs.map(function(e){ return '<div><span class="dir">feeds</span> <button class="linkbtn" type="button" data-goto="'+e.to+'">'+esc(byId[e.to].name)+'</button> <span class="dir">· '+esc(e.label)+'</span></div>'; })
+    .concat(ins.map(function(e){ return '<div><span class="dir">fed by</span> <button class="linkbtn" type="button" data-goto="'+e.from+'">'+esc(byId[e.from].name)+'</button> <span class="dir">· '+esc(e.label)+'</span></div>'; })).join("");
+  var links = p.links.map(linkHtml);
+  var h = '<article class="card" id="card-'+p.id+'" data-id="'+p.id+'">'+
+    '<button class="chead" type="button" aria-expanded="false" aria-controls="body-'+p.id+'">'+
+      '<div class="ctitle"><h3>'+esc(p.name)+'</h3><span class="badge s-'+p.stage+'">'+esc(p.status)+'</span>'+
+      (p.tags.indexOf("revenue")>-1?'<span class="badge b-rev">Revenue</span>':'')+CHEV+'</div>'+
+      '<p class="what">'+esc(p.what)+'</p>'+
+      '<div class="owners">'+p.owners.map(function(o){return '<span class="owner">'+esc(o)+'</span>';}).join("")+'</div>'+
+      '<div class="metrics">'+p.metrics.slice(0,4).map(function(m){return '<span class="metric">'+esc(m)+'</span>';}).join("")+(p.metrics.length>4?'<span class="metric">+'+(p.metrics.length-4)+' more</span>':'')+'</div>'+
+    '</button>'+
+    '<div class="cbody" id="body-'+p.id+'" hidden>'+
+      '<dl><dt>Status</dt><dd>'+esc(p.note)+'</dd>'+
+      (p.metrics.length>4?'<dt>Metrics</dt><dd>'+p.metrics.map(esc).join(" · ")+'</dd>':'')+
+      (links.length?'<dt>Links</dt><dd>'+links.join("<br>")+'</dd>':'<dt>Links</dt><dd>No public link yet</dd>')+
+      '<dt>Owner</dt><dd>'+p.owners.map(esc).join(" + ")+'</dd>'+
+      '<dt>Group</dt><dd>'+esc(clById[p.cluster].name)+'</dd>'+
+      (conn?'<dt>Connects</dt><dd class="conn">'+conn+'</dd>':'')+
+      '</dl><div class="cactions"><button class="tool" type="button" data-showmap="'+p.id+'">Show on map</button></div>'+
+    '</div></article>';
+  return h;
+}
+function renderCards(){
+  var html = "";
+  CLUSTERS.forEach(function(c){
+    if(c.id==="paused") return;
+    var ps = PRODUCTS.filter(function(p){return p.cluster===c.id;});
+    html += '<section class="cluster-sec" id="sec-'+c.id+'" data-cluster="'+c.id+'"><div class="sec-head"><h2><span class="sw" style="background:'+c.color+'"></span>'+esc(c.name)+'</h2><p>'+esc(c.blurb)+'</p></div><div class="grid">'+ps.map(cardHtml).join("")+'</div></section>';
+  });
+  $("sections").innerHTML = html;
+  var paused = PRODUCTS.filter(function(p){return p.cluster==="paused";});
+  $("pausedGrid").innerHTML = paused.map(cardHtml).join("");
+  $("pausedCount").textContent = paused.length+" products · "+paused.map(function(p){return p.name;}).join(", ");
+}
+function setCardOpen(id, open){
+  var card = $("card-"+id); if(!card) return;
+  card.classList.toggle("open", open);
+  card.querySelector(".chead").setAttribute("aria-expanded", String(open));
+  $("body-"+id).hidden = !open;
+}
+
+/* ---------- flows ---------- */
+function renderFlows(){
+  function names(ids){ return ids.map(function(id){ return '<button class="linkbtn" type="button" data-select="'+id+'">'+esc(byId[id].name)+'</button>'; }).join(", "); }
+  $("flows").innerHTML = FLOWS.map(function(f){ return '<li>'+names(f.from)+' <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> '+names(f.to)+' <span class="why">: '+esc(f.why)+'</span></li>'; }).join("");
+}
+
+/* ---------- map layout ---------- */
+var measureCtx = null;
+function textW(s, font){ if(!measureCtx){ var cv=document.createElement("canvas"); measureCtx=cv.getContext("2d"); } if(!measureCtx) return s.length*7; measureCtx.font=font; return measureCtx.measureText(s).width; }
+var FONT = getComputedStyle(document.body).fontFamily;
+function fit(s, maxW, font){ if(textW(s,font)<=maxW) return s; while(s.length>1 && textW(s+"…",font)>maxW) s=s.slice(0,-1); return s.replace(/\s+$/,"")+"…"; }
+
+function layout(W){
+  var pad=14, head=36, gy=24, cgap=16, nh=56, nw=172, gx=44;
+  if(W < 2*nw+gx+2*pad){ gx=22; nw=Math.max(118, Math.floor((W-2*pad-gx)/2)); }
+  var maxCols = Math.max(1, Math.floor((W-2*pad+gx)/(nw+gx)));
+  var cls = MAP_ORDER.map(function(m){
+    var c = clById[m[0]], nodes = PRODUCTS.filter(function(p){return p.cluster===c.id;});
+    var cols = Math.min(m[1], maxCols), grid = cols===m[1];
+    var pos = nodes.map(function(p,i){ return grid ? p.pos : [i%cols, Math.floor(i/cols)]; });
+    var rows = 0; pos.forEach(function(q){ rows=Math.max(rows, q[1]+1); }); rows=Math.ceil(rows);
+    var w = cols*nw+(cols-1)*gx+2*pad, h = head+rows*nh+(rows-1)*gy+pad;
+    return {c:c, nodes:nodes, pos:pos, cols:cols, w:w, h:h, baseW:w};
+  });
+  var rowsArr=[], cur=[], curW=0;
+  cls.forEach(function(k){ var need = cur.length ? curW+cgap+k.w : k.w; if(need>W && cur.length){ rowsArr.push(cur); cur=[k]; curW=k.w; } else { cur.push(k); curW=need; } });
+  if(cur.length) rowsArr.push(cur);
+  var y=0, nodesPos={}, out=[];
+  rowsArr.forEach(function(row){
+    var used = row.reduce(function(a,k){return a+k.w;},0)+cgap*(row.length-1), extra=Math.max(0,W-used), base=row.reduce(function(a,k){return a+k.w;},0);
+    var rh = Math.max.apply(null,row.map(function(k){return k.h;}));
+    var x=0;
+    row.forEach(function(k){
+      k.w = k.w + extra*(k.w/base); k.x=x; k.y=y; k.h=rh; x += k.w+cgap;
+      var g = k.cols>1 ? Math.min(140,(k.w-2*pad-k.cols*nw)/(k.cols-1)) : 0;
+      var gridW = k.cols*nw+(k.cols-1)*g, off = (k.w-2*pad-gridW)/2;
+      k.nodes.forEach(function(p,i){ var q=k.pos[i]; nodesPos[p.id]={x:k.x+pad+off+q[0]*(nw+g), y:k.y+head+q[1]*(nh+gy), w:nw, h:nh}; });
+      out.push(k);
+    });
+    y += rh+cgap;
+  });
+  return {W:W, H:Math.max(0,y-cgap)+12, clusters:out, nodes:nodesPos, nw:nw, nh:nh};
+}
+function center(r){ return {x:r.x+r.w/2, y:r.y+r.h/2}; }
+function boxExit(r, c, to){ var dx=to.x-c.x, dy=to.y-c.y; if(!dx && !dy) return c; var tx = dx ? (r.w/2)/Math.abs(dx) : Infinity, ty = dy ? (r.h/2)/Math.abs(dy) : Infinity, t=Math.min(tx,ty); return {x:c.x+dx*t, y:c.y+dy*t}; }
+function qpt(a,c,b,t){ var u=1-t; return {x:u*u*a.x+2*u*t*c.x+t*t*b.x, y:u*u*a.y+2*u*t*c.y+t*t*b.y}; }
+function route(e, L){
+  var A=L.nodes[e.from], B=L.nodes[e.to], ca=center(A), cb=center(B);
+  var obs=[]; for(var id in L.nodes){ if(id!==e.from && id!==e.to){ var r=L.nodes[id]; obs.push({x:r.x-8,y:r.y-8,w:r.w+16,h:r.h+16}); } }
+  var mx=(ca.x+cb.x)/2, my=(ca.y+cb.y)/2, dx=cb.x-ca.x, dy=cb.y-ca.y, len=Math.sqrt(dx*dx+dy*dy)||1, px=-dy/len, py=dx/len;
+  var bends=[0,40,-40,80,-80,130,-130,190,-190,260,-260], ctrl=null;
+  for(var i=0;i<bends.length;i++){
+    var c={x:mx+px*bends[i], y:my+py*bends[i]}, hit=false;
+    for(var t=0.04;t<0.97 && !hit;t+=0.03){ var p=qpt(ca,c,cb,t); for(var j=0;j<obs.length;j++){ var o=obs[j]; if(p.x>o.x&&p.x<o.x+o.w&&p.y>o.y&&p.y<o.y+o.h){ hit=true; break; } } }
+    if(!hit){ ctrl=c; break; }
+  }
+  if(!ctrl) ctrl={x:mx,y:my};
+  var s=boxExit(A,ca,ctrl), en=boxExit(B,cb,ctrl);
+  var vx=ctrl.x-en.x, vy=ctrl.y-en.y, vl=Math.sqrt(vx*vx+vy*vy)||1; en={x:en.x+vx/vl*2, y:en.y+vy/vl*2};
+  if(Math.abs(ctrl.x-mx)<0.5 && Math.abs(ctrl.y-my)<0.5) ctrl={x:(s.x+en.x)/2, y:(s.y+en.y)/2};
+  return {d:"M"+s.x.toFixed(1)+","+s.y.toFixed(1)+" Q"+ctrl.x.toFixed(1)+","+ctrl.y.toFixed(1)+" "+en.x.toFixed(1)+","+en.y.toFixed(1), mid:qpt(s,ctrl,en,0.5)};
+}
+
+var lastW = 0;
+function renderMap(){
+  var box=$("map"), W=Math.max(300, Math.floor(box.clientWidth));
+  lastW = W;
+  var L = layout(W), fT='650 13px '+FONT, fS='400 11px '+FONT;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+L.H+'" width="'+W+'" height="'+L.H+'" aria-hidden="false">';
+  s += '<defs>';
+  [["arr","#94a3b8"],["arr-hi","#2563eb"]].forEach(function(m){ s += '<marker id="'+m[0]+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="'+m[1]+'"/></marker>'; });
+  s += '</defs>';
+  L.clusters.forEach(function(k){
+    s += '<g class="cluster '+k.c.id+'" data-cluster="'+k.c.id+'"><rect class="cl-box" x="'+k.x+'" y="'+k.y+'" width="'+k.w.toFixed(1)+'" height="'+k.h+'" rx="14" fill="'+k.c.tint+'" stroke="'+k.c.color+'" stroke-opacity=".35"/>';
+    var title = fit((k.w<260 && k.c.mapName ? k.c.mapName : k.c.name).toUpperCase(), k.w-64, '700 12px '+FONT);
+    s += '<text class="cl-title" x="'+(k.x+14)+'" y="'+(k.y+23)+'" fill="'+k.c.color+'">'+esc(title)+'</text>';
+    s += '<text class="cl-count" x="'+(k.x+k.w-14).toFixed(1)+'" y="'+(k.y+23)+'" text-anchor="end">'+k.nodes.length+'</text></g>';
+  });
+  s += '<g class="edges">';
+  var labels = '';
+  EDGES.forEach(function(e,i){
+    var r = route(e, L);
+    s += '<path class="edge'+(e.kind?' '+e.kind:'')+'" data-i="'+i+'" d="'+r.d+'" marker-end="url(#arr)"/>';
+    labels += '<text class="elabel'+(e.quiet?' quiet':'')+'" data-i="'+i+'" x="'+r.mid.x.toFixed(1)+'" y="'+(r.mid.y+4).toFixed(1)+'" text-anchor="middle">'+esc(e.label)+'</text>';
+  });
+  s += '</g>';
+  PRODUCTS.forEach(function(p){
+    var r = L.nodes[p.id]; if(!r) return;
+    var k = clById[p.cluster], label = fit(p.short||p.name, r.w-34, fT), sub = fit(p.sub, r.w-22, fS);
+    s += '<g class="node" data-id="'+p.id+'" data-cluster="'+p.cluster+'" transform="translate('+r.x.toFixed(1)+','+r.y.toFixed(1)+')" tabindex="0" role="button" aria-label="'+esc(p.name+': '+p.status)+'">'+
+      '<title>'+esc(p.name+' · '+p.status+' · '+p.owners.join(" + "))+'</title>'+
+      '<rect class="nb" width="'+r.w+'" height="'+r.h+'" rx="10" stroke="'+k.color+'" stroke-opacity=".55"/>'+
+      '<circle cx="14" cy="20" r="4.5" fill="'+STAGE_DOT[p.stage]+'"/>'+
+      '<text class="n-title" x="25" y="24.5">'+esc(label)+'</text>'+
+      '<text class="n-sub" x="11" y="43">'+esc(sub)+'</text>'+
+      '</g>';
+  });
+  s += '<g class="labels">'+labels+'</g></svg>';
+  box.innerHTML = s;
+  applyState();
+}
+
+/* ---------- state application ---------- */
+function applyState(){
+  var focus = state.hover || state.selected;
+  var nbrs = {}; if(focus){ nbrs[focus]=true; edgesOf(focus).forEach(function(e){ nbrs[e.from]=true; nbrs[e.to]=true; }); }
+  var ok = {}; PRODUCTS.forEach(function(p){ ok[p.id]=matches(p); });
+  var svg = $("map").querySelector("svg");
+  if(svg){
+    Array.prototype.forEach.call(svg.querySelectorAll(".node"), function(n){
+      var id=n.getAttribute("data-id");
+      n.classList.toggle("faded", !ok[id] && !(focus && nbrs[id]));
+      n.classList.toggle("dim", !!focus && !nbrs[id]);
+      n.classList.toggle("sel", id===state.selected);
+      n.classList.toggle("nbr", !!(focus && nbrs[id] && id!==focus));
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll(".edge, .elabel"), function(el){
+      var e = EDGES[+el.getAttribute("data-i")], inc = !!focus && (e.from===focus || e.to===focus);
+      el.classList.toggle("hi", inc);
+      el.classList.toggle("dim", !!focus && !inc);
+      el.classList.toggle("faded", !focus && (!ok[e.from] || !ok[e.to]));
+      if(el.tagName.toLowerCase()==="path") el.setAttribute("marker-end", inc ? "url(#arr-hi)" : "url(#arr)");
+    });
+    var pc = svg.querySelector(".cluster.paused"); if(pc) pc.classList.toggle("on", state.filter==="paused");
+  }
+  var visible = 0;
+  PRODUCTS.forEach(function(p){ var c=$("card-"+p.id); if(!c) return; c.hidden = !ok[p.id]; c.classList.toggle("sel", p.id===state.selected); if(ok[p.id] && p.cluster!=="paused") visible++; });
+  Array.prototype.forEach.call(document.querySelectorAll(".cluster-sec"), function(sec){
+    var any = PRODUCTS.some(function(p){ return p.cluster===sec.getAttribute("data-cluster") && ok[p.id]; });
+    sec.hidden = !any;
+  });
+  var pausedVisible = PRODUCTS.filter(function(p){return p.cluster==="paused" && ok[p.id];}).length;
+  $("pausedWrap").hidden = pausedVisible===0;
+  $("pausedWrap").classList.toggle("open", state.pausedOpen);
+  $("pausedGrid").hidden = !state.pausedOpen;
+  $("pausedToggle").setAttribute("aria-expanded", String(state.pausedOpen));
+  $("empty").style.display = (visible+pausedVisible)===0 ? "block" : "none";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.filter===state.filter)); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-owner]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.owner===state.owner)); });
+  $("reset").hidden = !filtersActive() && !state.selected;
+}
+
+/* ---------- actions ---------- */
+function reveal(id){
+  var p = byId[id]; if(!p) return;
+  if(!matches(p)){ state.filter="all"; state.owner=null; state.q=""; $("search").value=""; }
+  if(p.cluster==="paused") state.pausedOpen = true;
+}
+function select(id, jump){
+  state.selected = id; reveal(id); applyState();
+  try{ history.replaceState(null, "", "#"+id); }catch(err){}
+  if(jump){
+    setCardOpen(id, true);
+    var card = $("card-"+id);
+    if(card){ card.scrollIntoView({behavior:"smooth", block:"center"}); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); setTimeout(function(){ card.classList.remove("flash"); }, 1600); }
+  }
+}
+function clearSel(){ state.selected=null; state.hover=null; applyState(); try{ history.replaceState(null, "", location.pathname+location.search); }catch(err){} }
+function toMap(){ $("mapcard").scrollIntoView({behavior:"smooth", block:"start"}); }
+
+document.addEventListener("click", function(ev){
+  var t = ev.target;
+  var node = t.closest && t.closest(".node");
+  if(node){ var id=node.getAttribute("data-id"); select(id, true); return; }
+  var b;
+  if((b = t.closest("[data-goto]"))){ select(b.getAttribute("data-goto"), true); return; }
+  if((b = t.closest("[data-select]"))){ select(b.getAttribute("data-select"), false); toMap(); return; }
+  if((b = t.closest("[data-showmap]"))){ select(b.getAttribute("data-showmap"), false); toMap(); return; }
+  if((b = t.closest("[data-filter]"))){ var f=b.dataset.filter; state.filter = (state.filter===f && f!=="all") ? "all" : f; if(state.filter==="paused") state.pausedOpen=true; applyState(); return; }
+  if((b = t.closest("[data-owner]"))){ var o=b.dataset.owner; state.owner = state.owner===o ? null : o; applyState(); return; }
+  if((b = t.closest(".chead"))){ var c=b.closest(".card"); setCardOpen(c.getAttribute("data-id"), !c.classList.contains("open")); return; }
+  if(t.closest("#pausedToggle")){ state.pausedOpen=!state.pausedOpen; applyState(); return; }
+  if(t.closest("#reset") || t.closest("#emptyReset")){ state.filter="all"; state.owner=null; state.q=""; $("search").value=""; clearSel(); return; }
+  if(t.closest("#expandAll")){
+    var anyClosed = PRODUCTS.some(function(p){ var c=$("card-"+p.id); return c && !c.classList.contains("open"); });
+    PRODUCTS.forEach(function(p){ setCardOpen(p.id, anyClosed); });
+    $("expandAll").textContent = anyClosed ? "Collapse all cards" : "Expand all cards"; return;
+  }
+  if(t.closest("#backtop")){ toMap(); return; }
+  if(t.closest("#map svg") && !node){ if(state.selected) clearSel(); }
+});
+$("map").addEventListener("keydown", function(ev){
+  var node = ev.target.closest && ev.target.closest(".node");
+  if(node && (ev.key==="Enter" || ev.key===" ")){ ev.preventDefault(); select(node.getAttribute("data-id"), true); }
+});
+$("map").addEventListener("mouseover", function(ev){ var n=ev.target.closest && ev.target.closest(".node"); var id=n?n.getAttribute("data-id"):null; if(id!==state.hover){ state.hover=id; applyState(); } });
+$("map").addEventListener("mouseleave", function(){ if(state.hover){ state.hover=null; applyState(); } });
+$("map").addEventListener("focusin", function(ev){ var n=ev.target.closest && ev.target.closest(".node"); if(n){ state.hover=n.getAttribute("data-id"); applyState(); } });
+$("map").addEventListener("focusout", function(){ state.hover=null; applyState(); });
+$("search").addEventListener("input", function(ev){ state.q = ev.target.value.trim(); applyState(); });
+document.addEventListener("keydown", function(ev){ if(ev.key==="Escape"){ if(document.activeElement===$("search") && state.q){ $("search").value=""; state.q=""; applyState(); } else clearSel(); } });
+
+/* sticky bar shadow + back-to-map button */
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(en){ $("backtop").classList.toggle("show", !en[0].isIntersecting); }, {threshold:0}).observe($("mapcard"));
+}
+window.addEventListener("scroll", function(){ $("filters").classList.toggle("stuck", $("filters").getBoundingClientRect().top<=0 && window.scrollY>40); }, {passive:true});
+
+/* responsive map */
+var raf = 0;
+function onResize(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ var w=Math.floor($("map").clientWidth); if(Math.abs(w-lastW)>1) renderMap(); }); }
+if("ResizeObserver" in window){ new ResizeObserver(onResize).observe($("map")); } else { window.addEventListener("resize", onResize); }
+
+/* init */
+renderStats(); renderFilters(); renderCards(); renderFlows(); renderMap();
+var h = (location.hash||"").replace(/^#/,"");
+if(h && byId[h]) select(h, true);
+})();
+</script>
+</body>
+</html>
