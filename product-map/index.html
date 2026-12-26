@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nathan Maton's Product Map · Built with autonomous Devin Bots</title>
-<meta name="description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments and music.">
+<meta name="description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nathan-product-map.vercel.app/">
+<link rel="canonical" href="https://productmap.nmaton.com/">
+<meta property="og:url" content="https://productmap.nmaton.com/">
 <meta property="og:title" content="Nathan Maton's Product Map · Built with autonomous Devin Bots">
-<meta property="og:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments and music.">
-<meta property="og:image" content="https://nathan-product-map.vercel.app/og-image.png">
+<meta property="og:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
+<meta property="og:image" content="https://productmap.nmaton.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nathan Maton's Product Map · Built with autonomous Devin Bots">
-<meta name="twitter:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments and music.">
-<meta name="twitter:image" content="https://nathan-product-map.vercel.app/og-image.png">
+<meta name="twitter:description" content="An interactive map of the live products Nathan Maton is building with a team of autonomous Devin Bots: health tools, Android apps, property software, investing tools, revenue experiments, art and music.">
+<meta name="twitter:image" content="https://productmap.nmaton.com/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='10' cy='11' r='3.5' fill='white'/%3E%3Ccircle cx='22' cy='11' r='3.5' fill='white'/%3E%3Ccircle cx='16' cy='22' r='3.5' fill='white'/%3E%3Cpath d='M10 11L22 11L16 22Z' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f7f8fa;--surface:#fff;--text:#0f172a;--muted:#475569;--faint:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent-soft:#eff6ff;
@@ -150,7 +151,7 @@ footer{margin-top:32px;color:var(--faint);font-size:12px}
   <header class="top">
     <div>
       <h1>Nathan Maton's live product portfolio</h1>
-      <p class="sub">Everything my team of autonomous <a href="https://devin.ai" target="_blank" rel="noopener noreferrer">Devin</a> Bots is building, how it connects, and which Bot owns it · updated Dec 16, 2026</p>
+      <p class="sub">Everything my team of autonomous <a href="https://devin.ai" target="_blank" rel="noopener noreferrer">Devin</a> Bots is building, how it connects, and which Bot owns it · updated Dec 26, 2026</p>
     </div>
     <div class="stats" id="stats"></div>
   </header>
@@ -172,7 +173,7 @@ footer{margin-top:32px;color:var(--faint);font-size:12px}
       <div class="legend">
         <span><i style="background:#16a34a"></i>Live</span>
         <span><i style="background:#2563eb"></i>Preview / built</span>
-        <span><i style="background:#7c3aed"></i>Active outreach</span>
+        <span><i style="background:#7c3aed"></i>Active outreach / testing</span>
         <span><i style="background:#94a3b8"></i>Paused</span>
         <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2"/><path d="M19 0.5 L26 4 L19 7.5 Z" fill="#94a3b8"/></svg>feeds</span>
         <span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><path d="M19 0.5 L26 4 L19 7.5 Z" fill="#94a3b8"/></svg>playbook reused</span>
@@ -194,7 +195,7 @@ footer{margin-top:32px;color:var(--faint);font-size:12px}
     <div class="grid" id="pausedGrid" hidden></div>
   </div>
 
-  <footer>Built and run by autonomous Devin Bots, one per area, coordinated by a chief-of-staff Bot. Statuses as of Dec 16, 2026. By <a href="https://nmaton.com" target="_blank" rel="noopener noreferrer">Nathan Maton</a>.</footer>
+  <footer>Built and run by autonomous Devin Bots, one per area, coordinated by a chief-of-staff Bot. Statuses as of Dec 26, 2026. By <a href="https://nmaton.com" target="_blank" rel="noopener noreferrer">Nathan Maton</a>.</footer>
 </div>
 <button class="backtop" id="backtop" type="button">Back to map</button>
 
@@ -203,7 +204,7 @@ footer{margin-top:32px;color:var(--faint);font-size:12px}
 "use strict";
 
 var CLUSTERS = [
-  {id:"health", name:"Health & Personal OS", blurb:"Nathan's own health data, training and reading", color:"#0d9488", tint:"#f0fdfa"},
+  {id:"health", name:"Health & Personal OS", blurb:"Nathan's own health data, training, reading and art", color:"#0d9488", tint:"#f0fdfa"},
   {id:"property", name:"Property & Real Estate", blurb:"Running the rentals, then selling the tool to other landlords", color:"#ea580c", tint:"#fff7ed"},
   {id:"android", name:"Android Apps & Organic Growth", blurb:"Three Play apps, the SEO hub that feeds them, and the service that sells the playbook", color:"#16a34a", tint:"#f0fdf4"},
   {id:"invest", name:"Investing, Attention & Coaching", mapName:"Investing & Coaching", blurb:"Deal flow, relationships and the coaching pipeline", color:"#4f46e5", tint:"#eef2ff"},
@@ -214,28 +215,33 @@ var CLUSTERS = [
 /* Map packing order and preferred columns; pos = [column, row] inside the cluster */
 var MAP_ORDER = [["health",2],["android",2],["invest",1],["property",2],["fastlaunch",3],["music",1],["paused",3]];
 
-var AE = "Android Engineer", AG = "Android Growth", FL = "Fast Launch Prod/GTM Engineer", DP = "Desubscribe Product Engineer", FT = "Fund tooling product engineer", CG = "Coaching Growth", BM = "Band Manager";
+var AE = "Android Engineer", AG = "Android Growth", FL = "Fast Launch Prod/GTM Engineer", DP = "Desubscribe Product Engineer", FT = "Fund tooling product engineer", CG = "Coaching Growth", BM = "Band Manager", CS = "Chief of Staff", DS = "Devin session";
 
 var PRODUCTS = [
-  {id:"healthlab", name:"Health Lab", cluster:"health", pos:[0,1], stage:"live", status:"Live", sub:"Live · Stripe test mode",
-   what:"Multi-source health dashboard with N-of-1 experiments and an AI coach.",
-   note:"Live. 5 milestones merged: Whoop (87 days), ResMed myAir (351 nights) plus STR.edf/OSCAR upload, Health Tracker workouts and lifts, N-of-1 stats, a tool-calling AI Coach, PWA, and 4 SEO pages. Stripe is in test mode.",
-   metrics:["5 milestones merged","Whoop 87 days","ResMed 351 nights","AI Coach","PWA","4 SEO pages","Stripe test mode"],
-   owners:[FL], links:[["ouraapiplay.vercel.app","https://ouraapiplay.vercel.app"]], tags:["personal","revenue"]},
+  {id:"healthlab", name:"Lab of One", cluster:"health", pos:[0,1], stage:"live", status:"Live", sub:"Live · Pro $9/mo",
+   what:"CPAP, wearable and N-of-1 experiment hub with an AI health coach (formerly Health Lab).",
+   note:"Live at labofone.app after the rebrand from Health Lab, with live Stripe checkout for Pro at $9/mo. ResMed CPAP, WHOOP or Oura, Health Tracker workouts, N-of-1 experiments, clinician reports and an AI coach. An unattended CPAP upload pickup is waiting on hardware.",
+   metrics:["Pro $9/mo","CPAP + wearables","AI Coach","Clinician reports","N-of-1 experiments"],
+   owners:[FL,DP], links:[["labofone.app","https://labofone.app"]], tags:["personal","revenue"]},
   {id:"healthtracker", name:"Health Tracker", cluster:"health", pos:[1,1], stage:"live", status:"Live v1.0.5", sub:"Live v1.0.5 on Play",
    what:"Android training and health log on Google Play.",
-   note:"Live v1.0.5 on Google Play. Its workout and lift Supabase tables feed Health Lab directly.",
-   metrics:["v1.0.5 on Play","Feeds Health Lab"],
+   note:"Live v1.0.5 on Google Play. Its workout and lift Supabase tables feed Lab of One directly.",
+   metrics:["v1.0.5 on Play","Feeds Lab of One"],
    owners:[AE,AG], links:[["Google Play (listing)",null],["nathanmaton-apps.netlify.app","https://nathanmaton-apps.netlify.app"]], tags:["personal"]},
-  {id:"mediadiet", name:"Media Diet", cluster:"health", pos:[0,0], stage:"live", status:"Live", sub:"Live · paywall filter",
-   what:"Morning Brew-style reading digest that filters out paywalled articles.",
-   note:"Live: sans-serif Morning Brew style, automatic paywall filter, and Report paywall with Undo.",
-   metrics:["Paywall filter","Report paywall + Undo"],
-   owners:[DP], links:[["media-diet-theta.vercel.app","https://media-diet-theta.vercel.app"]], tags:["personal"]},
+  {id:"mediadiet", name:"Media Diet", cluster:"health", pos:[0,0], stage:"live", status:"Live", sub:"Live · daily briefing",
+   what:"Personalized morning briefing with custom topics and a paywall filter.",
+   note:"Live at mediadiet.nmaton.com with Google sign-in, custom topics and feed discovery, a daily email digest, AI agent (MCP) access and the automatic paywall filter.",
+   metrics:["Custom topics","Email digest","MCP access","Paywall filter"],
+   owners:[DP], links:[["mediadiet.nmaton.com","https://mediadiet.nmaton.com"]], tags:["personal"]},
+  {id:"dailyart", name:"Daily Art Practice", cluster:"health", pos:[1,0], stage:"live", status:"Live gallery", sub:"Live · new work daily",
+   what:"Public gallery of daily generative artwork, with the prompt and trace behind each piece.",
+   note:"Live. Since Dec 15 a new piece has been distilled each day from Devin Bot work, with feedback saved as style memory.",
+   metrics:["Daily artwork","Public prompts and traces"],
+   owners:[CS], links:[["daily-art-experimentation.vercel.app","https://daily-art-experimentation.vercel.app"]], tags:["personal"]},
 
   {id:"valley", name:"Valley Repairs", cluster:"property", pos:[0,0], stage:"live", status:"Live on Stripe ACH", sub:"Live · Stripe ACH rent",
    what:"Tenant repairs, leases and ACH rent for Nathan's rentals, replacing ZipRent.",
-   note:"Live on Stripe ACH. Scores 93.75/100 for ZipRent parity and replaces ZipRent at $450/mo.",
+   note:"Live on Stripe ACH, now in maintenance. Tenants can verify their sign-in by email. Scores 93.75/100 for ZipRent parity and replaces ZipRent at $450/mo.",
    metrics:["ZipRent parity 93.75/100","Stripe ACH rent","Saves $450/mo"],
    owners:[DP], links:[["valley-repairs.vercel.app","https://valley-repairs.vercel.app"]], tags:["personal"]},
   {id:"valleyll", name:"Valley Repairs for Landlords", short:"VR for Landlords", cluster:"property", pos:[1,0], stage:"live", status:"Live B2B offer", sub:"Live · $75/unit/mo",
@@ -251,7 +257,7 @@ var PRODUCTS = [
    owners:[AE,AG], links:[["Google Play (listing)",null]], tags:[]},
   {id:"justrecord", name:"JustRecord", cluster:"android", pos:[1,1], stage:"live", status:"Live", sub:"Live · web + Play",
    what:"Simple voice recorder for Android and the browser.",
-   note:"Live as a browser voice recorder plus a Google Play listing.",
+   note:"Live as a browser voice recorder plus a Google Play listing. Release 0.1.3 (simpler share and save) was prepared Dec 26.",
    metrics:["Web tool live","Play listing"],
    owners:[AE,AG], links:[["Google Play (listing)",null]], tags:[]},
   {id:"seohub", name:"Apps SEO Hub", cluster:"android", pos:[0.5,0], stage:"live", status:"Live", sub:"Live · 20 localized pages",
@@ -263,23 +269,28 @@ var PRODUCTS = [
    what:"$400 Contra service: launch your web app on Google Play.",
    note:"Live $400 Contra offer with 12 pitches sent. Monetizes the Android shipping playbook built across Nathan's 3 Play apps.",
    metrics:["$400 offer","12 pitches sent"],
-   owners:[FL], links:[["contra.com offer","https://contra.com/s/EQOPbFsL-launch-your-web-app-on-google-play"]], tags:["revenue"]},
+   owners:[FL], links:[["contra.com offer","https://contra.com/s/EQOPbFsL-launch-your-web-app-on-google-play"],["launchworks-android-offer.vercel.app","https://launchworks-android-offer.vercel.app"]], tags:["revenue"]},
 
   {id:"deals", name:"Deal Triage & Relationship Monitor", short:"Deal Triage", cluster:"invest", pos:[0,0], stage:"live", status:"Live · internal", sub:"Internal investing tool",
    what:"Internal investing tool: scans deal flow, ranks deals, and cues relationship follow-ups.",
    note:"Live as an internal tool. A 30-day scan ranked 200 deals and flagged the most promising for review; relationship follow-up cues sync daily.",
    metrics:["Internal tool","200 deals ranked (30 days)","Daily follow-up cues"],
    owners:[FT], links:[], tags:["personal"]},
-  {id:"sharethoughts", name:"ShareThoughts", cluster:"invest", pos:[0,1], stage:"built", status:"Built · beta", sub:"Built · beta",
-   what:"Personal Typeshare replacement for writing and scheduling X and LinkedIn posts.",
-   note:"Built and in beta; scores 72/100 for Typeshare parity. It is the publishing and scheduling engine for Coaching Growth's X/LinkedIn pilot.",
-   metrics:["Typeshare parity 72/100","Beta"],
+  {id:"sharethoughts", name:"ShareThoughts", cluster:"invest", pos:[0,1], stage:"live", status:"Live · invite-only", sub:"Live · X publishing",
+   what:"Personal Typeshare replacement for writing, scheduling and publishing social posts.",
+   note:"Live with X publishing, invite-only workspaces, Instagram photo support and MCP access for Bot drafts. It is the publishing and scheduling engine for Coaching Growth's X/LinkedIn pilot.",
+   metrics:["Live X publishing","Invite-only workspaces","Instagram","MCP for Bot drafts"],
    owners:[DP], links:[["sharethoughts-eta.vercel.app","https://sharethoughts-eta.vercel.app"]], tags:["personal"]},
   {id:"coaching", name:"Coaching Growth", cluster:"invest", pos:[0,2], stage:"active", status:"Active outreach", sub:"Outreach · X/LinkedIn",
    what:"Client growth for Nathan's coaching practice through warm referrals and X/LinkedIn.",
    note:"Active. Warm referral outreach plus an X/LinkedIn pilot; the first X-native drafts are ready to publish through ShareThoughts.",
    metrics:["Warm referrals","X/LinkedIn pilot","First X drafts ready"],
    owners:[CG], links:[["nmaton.com","https://nmaton.com"]], tags:["revenue"]},
+  {id:"spv", name:"Basal Capital SPV Interest Page", short:"Basal SPV Page", cluster:"invest", pos:[0,3], stage:"built", status:"Built · private", sub:"Private · by invitation",
+   what:"Non-binding indication-of-interest form for a Basal Capital SPV.",
+   note:"Built. The link is shared directly, not published here.",
+   metrics:["Indication of interest form"],
+   owners:[DS], links:[], tags:[]},
 
   {id:"courtbid", name:"Court Bid Weekly", cluster:"fastlaunch", pos:[0,0], stage:"live", status:"Live signup page", sub:"Live · 8 pitches/day",
    what:"Weekly bid digest for US court contractors.",
@@ -296,6 +307,21 @@ var PRODUCTS = [
    note:"Signup page is live; 6 pitches sent.",
    metrics:["6 pitches sent"],
    owners:[FL], links:[], tags:["revenue"]},
+  {id:"plumbing", name:"Plumbing AI Receptionist", short:"AI Receptionist", cluster:"fastlaunch", pos:[0,1], stage:"live", status:"Live pilot offer", sub:"Live · pilot offer",
+   what:"AI phone receptionist pilot offer for plumbing businesses.",
+   note:"Offer page is live with a pilot request form and a demo assistant.",
+   metrics:["Pilot offer page","Call demo"],
+   owners:[FL], links:[["weekly-trade-briefs.vercel.app/plumbing-receptionist","https://weekly-trade-briefs.vercel.app/plumbing-receptionist"]], tags:["revenue"]},
+  {id:"clearhearth", name:"ClearHearth Kitchen", cluster:"fastlaunch", pos:[1,1], stage:"live", status:"Live storefront", sub:"Live · pre-orders",
+   what:"Curated PFAS-free and plastic-free kitchenware pre-order storefront.",
+   note:"Storefront is live with cookware and food storage picks, materials and testing notes, and a catalog feed and MCP endpoint for AI shoppers.",
+   metrics:["PFAS-free cookware","Pre-order","Catalog + MCP"],
+   owners:[FL], links:[["clearhearth-kitchen.vercel.app","https://clearhearth-kitchen.vercel.app"]], tags:["revenue"]},
+  {id:"yardplan", name:"Yard Plan Lab", cluster:"fastlaunch", pos:[2,1], stage:"active", status:"Demand test", sub:"Testing demand",
+   what:"Concept test for a to-scale patio, garden and yard planner.",
+   note:"Testing demand with a sign-up form before building the app.",
+   metrics:["Sign-up form","Not built yet"],
+   owners:[FL], links:[["yardplanlab.vercel.app","https://yardplanlab.vercel.app"]], tags:["revenue"]},
 
   {id:"hotcreek", name:"Hot Creek", cluster:"music", pos:[0,0], stage:"active", status:"Booking", sub:"9 pitches · Jan gig",
    what:"Nathan's band: SF gig booking and promotion.",
@@ -308,7 +334,11 @@ var PRODUCTS = [
    metrics:["Granola copy"], owners:[DP], links:[], tags:[]},
   {id:"studiocast", name:"StudioCast", cluster:"paused", pos:[1,0], stage:"paused", status:"Paused", sub:"Paused · Riverside copy",
    what:"Podcast recorder, a copy of Riverside.", note:"Deprioritized; not a current priority.",
-   metrics:["Riverside copy"], owners:[DP], links:[], tags:[]}
+   metrics:["Riverside copy"], owners:[DP], links:[], tags:[]},
+  {id:"chaselines", name:"Chase Lines", cluster:"paused", pos:[2,0], stage:"paused", status:"Parked", sub:"Parked · built Dec 26",
+   what:"Mobile tracker for restroom, food and exit lines at Chase Center.",
+   note:"Built and deployed Dec 26, then parked; not a current priority.",
+   metrics:["Fan-reported waits","Game-clock estimates"], owners:[DS], links:[["chase-lines.vercel.app","https://chase-lines.vercel.app"]], tags:[]}
 ];
 
 var EDGES = [
@@ -364,7 +394,7 @@ function edgesOf(id){ return EDGES.filter(function(e){ return e.from===id||e.to=
 function renderStats(){
   var active = PRODUCTS.filter(function(p){return p.stage!=="paused";});
   var live = active.filter(function(p){return p.stage==="live";}).length;
-  var bots = []; active.forEach(function(p){ p.owners.forEach(function(o){ if(bots.indexOf(o)<0) bots.push(o); }); });
+  var bots = []; active.forEach(function(p){ p.owners.forEach(function(o){ if(o!==DS && bots.indexOf(o)<0) bots.push(o); }); });
   var items = [[active.length,"active products",""],[live,"live",""],[EDGES.length,"connections",""],[bots.length,"Bots on it",""]];
   $("stats").innerHTML = items.map(function(s){ return '<div class="stat '+s[2]+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'; }).join("");
 }
